@@ -1,0 +1,33 @@
+﻿@page "{id:int}"
+@model proiect_medii_bun.Pages.Mechanics.DetailsModel
+
+<div class="container mt-4 text-center">
+    <img src="@(string.IsNullOrWhiteSpace(Model.Mechanic.PhotoUrl) ? "/images/mechanic-placeholder.png" : Model.Mechanic.PhotoUrl)"
+         style="width:220px; height:220px; object-fit:cover; border-radius:50%;" />
+
+    <h2 class="mt-3">@Model.Mechanic.FullName</h2>
+    <p>Rating: @Model.Mechanic.Rating</p>
+
+    <hr class="my-4" />
+
+    <h3>Review-uri</h3>
+
+    @if (!Model.Reviews.Any())
+    {
+        <p>Nu exista review-uri inca.</p>
+    }
+    else
+    {
+        <div class="text-start">
+            @foreach (var r in Model.Reviews)
+            {
+                <div class="border rounded p-3 mb-3">
+                    <div><strong>@r.Stars / 5</strong> <span class="text-muted">(@r.CreatedAt)</span></div>
+                    <div>@r.Comment</div>
+                </div>
+            }
+        </div>
+    }
+
+    <a class="btn btn-secondary mt-3" asp-page="/Index">Inapoi</a>
+</div>

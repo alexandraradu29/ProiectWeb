@@ -1,0 +1,31 @@
+﻿@page "{id:int}"
+@model proiect_medii_bun.Pages.Services.EditModel
+
+<h1>Edit Service</h1>
+
+<form method="post">
+    <input type="hidden" asp-for="Service.Id" />
+
+    <div class="mb-3">
+        <label asp-for="Service.Name"></label>
+        <input asp-for="Service.Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Service.Description"></label>
+        <textarea asp-for="Service.Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Service.Price"></label>
+        <input asp-for="Service.Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Service.DurationMinutes"></label>
+        <input asp-for="Service.DurationMinutes" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a asp-page="Index" class="btn btn-secondary">Back</a>
+</form>

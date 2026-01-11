@@ -1,0 +1,113 @@
+﻿@page
+@model proiect_medii_bun.Pages.Appointments.CreateModel
+
+<h1>Create Appointment</h1>
+
+<div class="text-danger">
+    @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+    {
+        <div>@err.ErrorMessage</div>
+    }
+</div>
+
+<form method="post">
+
+    @* Buton invizibil pentru refresh (handler Refresh) *@
+    <button type="submit"
+            asp-page-handler="Refresh"
+            id="refreshBtn"
+            class="d-none">
+    </button>
+
+    <div class="mb-3">
+        <label asp-for="Input.ServiceId" class="form-label">Service</label>
+        <select asp-for="Input.ServiceId"
+                class="form-select"
+                asp-items="Model.ServicesList"
+                onchange="document.getElementById('refreshBtn').click()">
+            <option value="">-- select service --</option>
+        </select>
+        <span asp-validation-for="Input.ServiceId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.MechanicId" class="form-label">Mechanic</label>
+        <select asp-for="Input.MechanicId"
+                class="form-select"
+                asp-items="Model.MechanicsList"
+                onchange="document.getElementById('refreshBtn').click()">
+            <option value="">-- select mechanic --</option>
+        </select>
+        <span asp-validation-for="Input.MechanicId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.AppointmentDate" class="form-label">Date</label>
+        <input asp-for="Input.AppointmentDate"
+               class="form-control"
+               type="date"
+               onchange="document.getElementById('refreshBtn').click()" />
+        <span asp-validation-for="Input.AppointmentDate" class="text-danger"></span>
+    </div>
+
+    @* Ora selectata din butoane *@
+    <input type="hidden" asp-for="SelectedTime" />
+
+    <div class="mb-3">
+        <label class="form-label">Time (30 min slots)</label>
+
+        @if (Model.AllSlots == null || !Model.AllSlots.Any())
+        {
+            <p class="text-muted">Select a mechanic and date to see available times.</p>
+        }
+        else
+        {
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var slot in Model.AllSlots)
+                {
+                    var isTaken = Model.TakenSlots != null && Model.TakenSlots.Contains(slot);
+
+                    <button type="button"
+                            class="btn slot-btn @(isTaken ? "btn-secondary" : "btn-outline-primary")"
+                            disabled="@(isTaken)"
+                            onclick="selectSlot('@slot', this)">
+                        @slot
+                    </button>
+                }
+            </div>
+
+            <small class="text-muted d-block mt-2">
+                Grey = taken. Click an available time to select it.
+            </small>
+        }
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Notes" class="form-label"></label>
+        <textarea asp-for="Input.Notes" class="form-control"></textarea>
+        <span asp-validation-for="Input.Notes" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="./MyAppointments" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function selectSlot(slot, btn) {
+            document.querySelector('input[name="SelectedTime"]').value = slot;
+
+            document.querySelectorAll('.slot-btn').forEach(b => {
+                if (!b.disabled) {
+                    b.classList.remove('btn-primary');
+                    b.classList.add('btn-outline-primary');
+                }
+            });
+
+            btn.classList.remove('btn-outline-primary');
+            btn.classList.add('btn-primary');
+        }
+    </script>
+}

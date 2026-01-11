@@ -1,0 +1,34 @@
+﻿@page
+@model proiect_medii_bun.Pages.Contact.IndexModel
+
+<h1>Mesaje cu Admin</h1>
+
+<div class="border rounded p-3 mb-3" style="max-height: 300px; overflow-y:auto;">
+    @if (!Model.Conversation.Any())
+    {
+        <div class="text-muted">Nu exista mesaje inca.</div>
+    }
+    else
+    {
+        @foreach (var m in Model.Conversation)
+        {
+            <div class="mb-2">
+                <span class="text-muted">@m.SentAt:</span>
+                <div>@m.Content</div>
+            </div>
+        }
+    }
+</div>
+
+<form method="post">
+    <div class="mb-3">
+        <textarea asp-for="Input.Content" class="form-control" rows="3" placeholder="Scrie mesajul..."></textarea>
+        <span asp-validation-for="Input.Content" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Trimite</button>
+    <a class="btn btn-secondary" asp-page="/Index">Inapoi</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

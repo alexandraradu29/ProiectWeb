@@ -1,0 +1,38 @@
+﻿@page
+@model proiect_medii_bun.Pages.Mechanics.CreateModel
+
+<h1>Create Mechanic</h1>
+
+<div class="text-danger">
+    @foreach (var err in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+    {
+        <div>@err.ErrorMessage</div>
+    }
+</div>
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="Input.UserEmail" class="form-label"></label>
+        <input asp-for="Input.UserEmail" class="form-control" />
+        <span asp-validation-for="Input.UserEmail" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.FullName" class="form-label"></label>
+        <input asp-for="Input.FullName" class="form-control" />
+        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Specialization" class="form-label"></label>
+        <input asp-for="Input.Specialization" class="form-control" />
+        <span asp-validation-for="Input.Specialization" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create</button>
+    <a asp-page="Index" class="btn btn-secondary">Back</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

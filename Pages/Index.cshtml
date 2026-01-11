@@ -1,0 +1,113 @@
+﻿@page
+@model proiect_medii_bun.Pages.IndexModel
+@using Microsoft.AspNetCore.Identity
+
+<div class="container">
+
+    <div class="alert alert-danger d-flex align-items-start gap-3 p-4 mb-4" style="background:#fde8e8; border-color:#f5bcbc;">
+        <div style="font-size:28px; line-height:1;">⚠️</div>
+
+        <div class="flex-grow-1">
+            <h5 class="mb-1">Avertizare importantă</h5>
+            <p class="mb-3">
+                Consultația este un serviciu care nu necesită programare.
+                Pentru probleme urgente, contactați-ne.
+            </p>
+
+            <a class="btn btn-outline-danger" asp-page="/Contact/Index">
+                Contactează-ne
+            </a>
+        </div>
+    </div>
+
+    <hr class="my-4" />
+
+    <h2>Servicii</h2>
+    @if (!Model.Services.Any())
+    {
+        <p>Nu există servicii încă.</p>
+    }
+    else
+    {
+        <div class="list-group">
+            @foreach (var s in Model.Services)
+            {
+                <div class="list-group-item">
+                    <div class="d-flex justify-content-between">
+                        <strong>@s.Name</strong>
+                        <span>@s.DurationMinutes min</span>
+                    </div>
+                    <div class="text-muted">@s.Description</div>
+                </div>
+            }
+        </div>
+    }
+
+    <hr class="my-4" />
+
+    <h2>Mecanicii</h2>
+    @if (!Model.Mechanics.Any())
+    {
+        <p>Nu există mecanici încă.</p>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var m in Model.Mechanics)
+            {
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 shadow-sm">
+                        @{
+                            // Folosim path-ul verificat din pozele tale: .png in folderul mechanics
+                            string pozaMecanic = "/images/mechanic-placeholder.png";
+                            if (m.FullName.Contains("Andrei", StringComparison.OrdinalIgnoreCase)) pozaMecanic = "/images/mechanics/mecanic1.png";
+                            else if (m.FullName.Contains("Gigel", StringComparison.OrdinalIgnoreCase)) pozaMecanic = "/images/mechanics/mecanic2.png";
+                            else if (m.FullName.Contains("Ion", StringComparison.OrdinalIgnoreCase)) pozaMecanic = "/images/mechanics/mecanic3.png";
+                            else if (!string.IsNullOrWhiteSpace(m.PhotoUrl)) pozaMecanic = m.PhotoUrl;
+                        }
+
+                        <img class="card-img-top"
+                             src="@pozaMecanic"
+                             alt="@m.FullName"
+                             style="height:250px; object-fit:cover;" />
+
+                        <div class="card-body text-center">
+                            <h5 class="card-title">@m.FullName</h5>
+
+                            <div class="mb-2">
+                                @for (int i = 1; i <= 5; i++)
+                                {
+                                    <span style="color: @(i <= m.Rating ? "#ffc107" : "#e4e5e9"); font-size: 1.2rem;">★</span>
+                                }
+                                <br />
+                                <small class="text-muted">Rating: @m.Rating / 5</small>
+                            </div>
+
+                            <a class="btn btn-outline-primary w-100"
+                               asp-page="/Mechanics/Details"
+                               asp-route-id="@m.Id">
+                                Vezi profil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <div class="my-4 text-center">
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a class="btn btn-success btn-lg" asp-page="/Appointments/Create">Programează-te</a>
+        }
+        else
+        {
+            <a class="btn btn-outline-success"
+               asp-area="Identity"
+               asp-page="/Account/Login"
+               asp-route-returnUrl="/Appointments/Create">
+                Programează-te
+            </a>
+        }
+    </div>
+</div>

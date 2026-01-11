@@ -1,0 +1,41 @@
+﻿@page
+@model proiect_medii_bun.Pages.Mechanics.IndexModel
+
+<h1>Mechanics</h1>
+
+<p>
+    <a asp-page="Create">Create New</a>
+</p>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Poza</th>
+            <th>Nume</th>
+            <th>Specializare</th>
+            <th>Rating</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model.Mechanics)
+        {
+            <tr>
+                <td>
+                    <img src="@(string.IsNullOrWhiteSpace(m.PhotoUrl)
+                                 ? "/images/mechanics/default.jpg"
+                                 : "/images/mechanics/" + m.PhotoUrl)"
+                     alt="photo"
+                     style="width:60px;height:60px;object-fit:cover;border-radius:50%;" />
+                </td>
+                <td>@m.FullName</td>
+                <td>@m.Specialization</td>
+                <td>@m.Rating</td>
+                <td>
+                    <a asp-page="Edit" asp-route-id="@m.Id">Edit</a> |
+                    <a asp-page="Delete" asp-route-id="@m.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
